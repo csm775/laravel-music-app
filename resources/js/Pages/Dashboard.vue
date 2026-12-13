@@ -13,6 +13,12 @@ import AppLayout from '@/Layouts/AppLayout.vue';
             <Link :href="route('index')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
                 Écouter les morceaux
             </Link>
+            <Link :href="route('playlists.index')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
+                Mes playlists
+            </Link>
+            <Link :href="route('api-keys.index')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
+                Mes clés API
+            </Link>
             <Link v-if="$page.props.isAdmin" :href="route('tracks.create')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
                 Ajouter un morceau
             </Link>

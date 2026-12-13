@@ -51,6 +51,12 @@ const logout = () => {
                                 <NavLink :href="route('index')" :active="route().current('index')">
                                     Morceaux
                                 </NavLink>
+                                <NavLink :href="route('playlists.index')" :active="route().current('playlists.*')">
+                                    Playlists
+                                </NavLink>
+                                <NavLink :href="route('api-keys.index')" :active="route().current('api-keys.*')">
+                                    Clés API
+                                </NavLink>
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
@@ -196,6 +202,12 @@ const logout = () => {
                     <div class="pt-2 pb-3 space-y-1">
                         <ResponsiveNavLink :href="route('index')" :active="route().current('index')">
                             Morceaux
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('playlists.index')" :active="route().current('playlists.*')">
+                            Playlists
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('api-keys.index')" :active="route().current('api-keys.*')">
+                            Clés API
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('dashboard')" :active="route().current('dashboard')">
                             Dashboard

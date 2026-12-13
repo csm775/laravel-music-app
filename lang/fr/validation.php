@@ -3,6 +3,8 @@
 return [
     'required' => 'Le champ :attribute est obligatoire.',
     'string' => 'Le champ :attribute doit être un texte.',
+    'array' => 'Le champ :attribute doit être une liste.',
+    'distinct' => 'Le champ :attribute contient un doublon.',
     'in' => 'La valeur choisie pour le champ :attribute est invalide.',
     'file' => 'Le champ :attribute doit être un fichier.',
     'image' => 'Le champ :attribute doit être une image.',
@@ -20,5 +22,8 @@ return [
         'country' => 'pays',
         'image' => 'pochette',
         'audio' => 'audio',
+        'name' => 'nom',
+        'tracks' => 'morceaux',
+        'tracks.*' => 'morceaux',
     ],
 ];

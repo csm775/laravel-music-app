@@ -37,6 +37,9 @@ const logout = () => router.post(route('logout'));
                     </Link>
 
                     <template v-if="$page.props.auth.user">
+                        <Link :href="route('playlists.index')" :class="linkClass(route().current('playlists.*'))">
+                            Mes playlists
+                        </Link>
                         <Link :href="route('dashboard')" :class="linkClass(false)">
                             Mon espace
                         </Link>

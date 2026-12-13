@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onUnmounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import MusicLayout from '@/Layouts/MusicLayout.vue';
 import ConfirmationModal from '@/Components/ConfirmationModal.vue';
@@ -8,6 +8,7 @@ import Player from '@/Components/Player.vue';
 import SahelHero from '@/Components/SahelHero.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import Track from '@/Components/Track.vue';
+import { useAudio } from '@/useAudio';
 
 const props = defineProps({
     tracks: {
@@ -40,97 +41,9 @@ const resetFilters = () => {
 };
 
 /* Lecture audio */
-const audio = new Audio();
-const currentTrack = ref(null);
-const playing = ref(false);
-const currentTime = ref(0);
-const duration = ref(0);
-
-const start = () => audio.play().catch(() => {
-    playing.value = false;
-});
-
-const toggle = () => {
-    // Rien à faire tant que le morceau n'est pas chargé.
-    if (!audio.src) {
-        return;
-    }
-
-    if (audio.paused) {
-        start();
-    } else {
-        audio.pause();
-    }
-};
-
-// Le fichier est chargé en entier : « php artisan serve » ne gère pas les
-// requêtes partielles, sans quoi avancer dans le morceau le relance au début.
-let audioUrl = null;
-
-const unload = () => {
-    audio.pause();
-
-    if (audioUrl) {
-        URL.revokeObjectURL(audioUrl);
-        audioUrl = null;
-    }
-};
-
-const play = async (track) => {
-    if (currentTrack.value?.uuid === track.uuid) {
-        toggle();
-
-        return;
-    }
-
-    unload();
-    audio.removeAttribute('src');
-    currentTrack.value = track;
-    currentTime.value = 0;
-    duration.value = 0;
-
-    const response = await fetch(`/storage/${track.audio}`).catch(() => null);
-    const blob = response?.ok ? await response.blob() : null;
-
-    // Un autre morceau a pu être choisi pendant le chargement.
-    if (!blob || currentTrack.value?.uuid !== track.uuid) {
-        return;
-    }
-
-    audioUrl = URL.createObjectURL(blob);
-    audio.src = audioUrl;
-    start();
-};
-
-const seek = (time) => {
-    audio.currentTime = time;
-};
-
-// Passe au morceau suivant (1) ou précédent (-1) de la liste affichée.
-const skip = (step) => {
-    const list = filteredTracks.value.length ? filteredTracks.value : props.tracks;
-    const index = list.findIndex((track) => track.uuid === currentTrack.value?.uuid);
-    const next = index === -1 ? list[0] : list[(index + step + list.length) % list.length];
-
-    if (next.uuid === currentTrack.value?.uuid) {
-        seek(0);
-        start();
-    } else {
-        play(next);
-    }
-};
-
-audio.addEventListener('play', () => { playing.value = true; });
-audio.addEventListener('pause', () => { playing.value = false; });
-audio.addEventListener('timeupdate', () => { currentTime.value = audio.currentTime; });
-audio.addEventListener('loadedmetadata', () => { duration.value = audio.duration; });
-audio.addEventListener('ended', () => skip(1));
-
-// Inertia ne recharge pas la page : sans cela, la musique continuerait ailleurs.
-onUnmounted(() => {
-    currentTrack.value = null;
-    unload();
-});
+const { currentTrack, playing, currentTime, duration, play, toggle, seek, skip, stop } = useAudio(
+    () => (filteredTracks.value.length ? filteredTracks.value : props.tracks),
+);
 
 /* Suppression */
 const trackToDelete = ref(null);
@@ -140,8 +53,7 @@ const destroy = () => {
     const track = trackToDelete.value;
 
     if (currentTrack.value?.uuid === track.uuid) {
-        currentTrack.value = null;
-        unload();
+        stop();
     }
 
     deleting.value = true;
