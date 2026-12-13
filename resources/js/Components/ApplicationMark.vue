@@ -1,6 +1,10 @@
+<!-- Logo Sahel Sound : un soleil dont les rayons sont des ondes sonores, derrière deux dunes. -->
 <template>
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M11.395 44.428C4.557 40.198 0 32.632 0 24 0 10.745 10.745 0 24 0a23.891 23.891 0 0113.997 4.502c-.2 17.907-11.097 33.245-26.602 39.926z" fill="#6875F5" />
-        <path d="M14.134 45.885A23.914 23.914 0 0024 48c13.255 0 24-10.745 24-24 0-3.516-.756-6.856-2.115-9.866-4.659 15.143-16.608 27.092-31.75 31.751z" fill="#6875F5" />
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#B04A27" />
+        <circle cx="32" cy="36" r="9" fill="#F5E6C8" />
+        <path d="M16.5 36a15.5 15.5 0 0 1 31 0M9 36a23 23 0 0 1 46 0" stroke="#E79F36" stroke-width="4" stroke-linecap="round" />
+        <path d="M0 44C12 37 22 36 33 41S54 45 64 39V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50Z" fill="#DDB87B" />
+        <path d="M0 52C14 47 26 52 37 54S56 52 64 48V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50Z" fill="#42291B" />
     </svg>
 </template>

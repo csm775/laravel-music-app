@@ -37,7 +37,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'isAdmin' => fn () => (bool) $request->user()?->admin,
         ];
     }
 }

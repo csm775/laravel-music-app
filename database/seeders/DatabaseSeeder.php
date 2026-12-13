@@ -11,15 +11,25 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Comptes de démonstration (mot de passe : « password ») et morceaux.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (User::where('email', 'admin@sahelsound.test')->doesntExist()) {
+            User::factory()->create([
+                'name' => 'Admin',
+                'email' => 'admin@sahelsound.test',
+                'admin' => true,
+            ]);
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (User::where('email', 'user@sahelsound.test')->doesntExist()) {
+            User::factory()->create([
+                'name' => 'Auditeur',
+                'email' => 'user@sahelsound.test',
+            ]);
+        }
+
+        $this->call(TrackSeeder::class);
     }
 }

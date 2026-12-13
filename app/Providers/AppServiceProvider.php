@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Sous Windows, « php artisan serve » ne transmet pas le dossier
+        // temporaire à PHP, ce qui fait échouer tous les envois de fichiers.
+        array_push(ServeCommand::$passthroughVariables, 'TEMP', 'TMP');
     }
 }

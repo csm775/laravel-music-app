@@ -1,22 +1,21 @@
 <script setup>
+import { Link } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
-import Welcome from '@/Components/Welcome.vue';
 </script>
 
 <template>
-    <AppLayout title="Dashboard">
+    <AppLayout title="Mon espace">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Dashboard
-            </h2>
+            <h1 class="font-titre text-2xl">Bonjour {{ $page.props.auth.user.name }}</h1>
         </template>
 
-        <div class="py-12">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
-                    <Welcome />
-                </div>
-            </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap gap-x-6">
+            <Link :href="route('index')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
+                Écouter les morceaux
+            </Link>
+            <Link v-if="$page.props.isAdmin" :href="route('tracks.create')" class="inline-flex items-center min-h-11 font-bold text-argile-600 underline">
+                Ajouter un morceau
+            </Link>
         </div>
     </AppLayout>
 </template>

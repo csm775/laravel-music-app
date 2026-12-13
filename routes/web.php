@@ -1,17 +1,11 @@
 <?php
 
-use Illuminate\Foundation\Application;
+use App\Http\Controllers\TrackController;
+use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+Route::get('/', [TrackController::class, 'index'])->name('index');
 
 Route::middleware([
     'auth:sanctum',
@@ -21,4 +15,12 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
+
+    Route::middleware(Admin::class)->prefix('tracks')->name('tracks.')->group(function () {
+        Route::get('/create', [TrackController::class, 'create'])->name('create');
+        Route::post('/', [TrackController::class, 'store'])->name('store');
+        Route::get('/{track}/edit', [TrackController::class, 'edit'])->name('edit');
+        Route::put('/{track}', [TrackController::class, 'update'])->name('update');
+        Route::delete('/{track}', [TrackController::class, 'destroy'])->name('destroy');
+    });
 });
